@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
+
 import { User } from '../../users/schemas/user.schema.js';
 
 export type PostDocument = HydratedDocument<Post>;
@@ -51,6 +52,15 @@ export class Post {
 
   @Prop({
     type: String,
+    trim: true,
+    lowercase: true,
+    default: 'general',
+    maxlength: 50,
+  })
+  category!: string;
+
+  @Prop({
+    type: String,
     enum: PostStatus,
     default: PostStatus.DRAFT,
   })
@@ -70,3 +80,8 @@ export class Post {
 }
 
 export const PostSchema = SchemaFactory.createForClass(Post);
+
+// Indexes for common filtering and sorting operations.
+PostSchema.index({ status: 1, createdAt: -1 });
+PostSchema.index({ category: 1, status: 1, createdAt: -1 });
+PostSchema.index({ tags: 1, status: 1, createdAt: -1 });

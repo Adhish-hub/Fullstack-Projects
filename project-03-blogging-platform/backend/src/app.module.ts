@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { UsersModule } from './users/users.module.js';
 import { PostsModule } from './posts/posts.module.js';
+import { CommentsModule } from './comments/comments.module.js';
 import { AppController } from './app.controller.js';
 
 @Module({
@@ -22,6 +23,7 @@ import { AppController } from './app.controller.js';
 
     UsersModule,
     PostsModule,
+    CommentsModule,
   ],
   controllers: [AppController],
 })

@@ -48,6 +48,15 @@ export class CreatePostDto {
   status?: PostStatus;
 
   @IsOptional()
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toLowerCase() : value,
+  )
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  category?: string;
+
+  @IsOptional()
   @IsArray()
   @ArrayMaxSize(10)
   @ArrayUnique()

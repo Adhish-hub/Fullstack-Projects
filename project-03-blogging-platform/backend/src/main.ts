@@ -1,24 +1,15 @@
-import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
 import { AppModule } from './app.module.js';
+import { configureApp } from './configure-app.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-
   app.enableCors({
-    origin: (process.env.FRONTEND_URL ?? 'http://localhost:5173')
-      .split(',')
-      .map((origin) => origin.trim()),
+    origin: 'http://localhost:5173',
   });
 
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
+  configureApp(app);
 
   const port = Number(process.env.PORT ?? 3002);
 
@@ -31,3 +22,8 @@ bootstrap().catch((error) => {
   console.error('Application failed to start:', error);
   process.exit(1);
 });
+
+
+
+//author_id - 6b0fc627f79bd7b749a84bc9
+//2 author_id - 6b0fc92810afd7f61d407378
