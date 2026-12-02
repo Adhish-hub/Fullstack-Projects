@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model, Types } from 'mongoose';
+import { QueryFilter, Model, Types } from 'mongoose';
 
 import { UsersService } from '../users/users.service.js';
 import { CreatePostDto } from './dto/create-post.dto.js';
@@ -33,7 +33,7 @@ export class PostsService {
     const post = await this.postModel.create({
       title: createPostDto.title,
       content: createPostDto.content,
-      author: new Types.ObjectId(createPostDto.authorId),
+      author: author._id,
       excerpt: createPostDto.excerpt,
       coverImageUrl: createPostDto.coverImageUrl,
       tags: createPostDto.tags ?? [],
@@ -52,7 +52,7 @@ export class PostsService {
     const limit = query.limit ?? 10;
     const skip = (page - 1) * limit;
 
-    const filter: FilterQuery<Post> = {
+    const filter: QueryFilter<Post> = {
       status: query.status ?? PostStatus.PUBLISHED,
     };
 

@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Schema as MongooseSchema } from 'mongoose';
+import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
 import { User } from '../../users/schemas/user.schema.js';
 
 export type PostDocument = HydratedDocument<Post>;
@@ -47,7 +47,7 @@ export class Post {
     ref: User.name,
     required: true,
   })
-  author!: MongooseSchema.Types.ObjectId;
+  author!: Types.ObjectId;
 
   @Prop({
     type: String,
